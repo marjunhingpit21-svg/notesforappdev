@@ -51,7 +51,14 @@ class NoteController extends Controller
 
     public function dashboard()
     {
-        $notes = Auth::user()->notes()->get();
+        $user = Auth::user();
+
+        if ($user->role == 1) {
+            $notes = Note::latest()->get();
+        } else {
+            $notes = $user->notes()->get();
+        }
+
         return view('dashboard', compact('notes'));
     }
 

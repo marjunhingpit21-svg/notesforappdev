@@ -23,7 +23,7 @@
         border-radius: 10px;
 
         width: 320px;
-        height: 360px;
+        height: 450px;
  
         margin-top:200px;
     }
@@ -112,6 +112,10 @@
     <div class="input-wrapper">
         <i class="fa fa-lock"></i>
         <input type="password" class="textfields" name="password" placeholder="Password" required>
+    </div>
+    <div class="input-wrapper">
+        <i class="fa fa-key"></i>
+        <input type="text" class="textfields" name="admin_key" placeholder="Enter admin key if you have one">
     </div>
         <button type="submit" class="button">Register</button>
 
