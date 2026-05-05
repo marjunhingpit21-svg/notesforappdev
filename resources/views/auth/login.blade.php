@@ -23,9 +23,9 @@
         border-radius: 10px;
 
         width: 320px;
-        height: 370px;
+        height: 470px;
  
-        margin-top:200px;
+        margin-top:100px;
     }
 
    .textfields{
@@ -88,6 +88,15 @@
         color: #f1f1f1;
     }
 
+    .glass-card{
+        background-color: rgba(0, 109, 22, 0.2);
+        border-radius: 10px;
+        padding: 14px;
+        width:90%;
+        margin-bottom: 12px;
+        color: #000000;
+    }
+
     .button:hover{
         background-color: #0a7524;
         transform: scale(1.05);
@@ -96,10 +105,27 @@
 
 </style>
 <body>
+    
     <div class="id">
+        
         <form method="POST" action="{{route('login')}}">
 	@csrf
     <div class= form>
+        <div class="glass-card shadow-lg">
+                <div class="card-body text-center" id="weather">
+                @if(isset($weather))
+                    <h5>{{ $weather['city'] }}</h5>
+                    <div style="font-size: 1.8rem; font-weight: bold;">
+                        {{ $weather['temp'] }}°C
+                    </div>
+                    <div style="text-transform: capitalize;">
+                        {{ $weather['description'] }}
+                    </div>
+                @else
+                <div>Loading weather...</div>
+                @endif
+            </div>
+        </div>
         <h1>Login</h1>
         @if ($errors->any())
             <div style="color: red; margin-bottom: 10px;">
@@ -124,6 +150,30 @@
         <div class="link"> Don't have an account? <a href="{{route('register')}}">Register here</a></div>
     </div>
     </div>
+
+    <script>
+    async function loadWeather() {
+        try {
+            const res = await fetch('/weather');
+            const data = await res.json();
+
+            document.getElementById('weather').innerHTML =
+            `<h5>${data.name}</h5>
+            <div style="font-size:1.8rem;font-weight:bold;">
+            ${data.main.temp}°C
+            </div>
+            <div style="text-transform: capitalize;">
+            ${data.weather[0].description}
+            </div>
+            `;
+        } catch (error) {
+            console.error("Weather load failed", error);
+        }
+    }
+
+    loadWeather();
+    setInterval(loadWeather, 60000);
+    </script>
 
 </body>
 </html>
